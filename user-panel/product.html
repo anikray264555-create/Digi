@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Panel - Product Details</title>
+    <style>
+        :root {
+            --primary-color: #2874F0;
+            --secondary-color: #F1F3F6;
+            --button-color: #FFD700;
+            --text-color: #212121;
+            --white-color: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Roboto', 'Poppins', sans-serif;
+            margin: 0;
+            background-color: var(--secondary-color);
+        }
+
+        .header {
+            background-color: var(--primary-color);
+            color: var(--white-color);
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .header .search-bar {
+            flex-grow: 1;
+            margin: 0 20px;
+        }
+
+        .header .search-bar input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 2px;
+            border: none;
+            outline: none;
+        }
+
+        .header .nav-icons {
+            display: flex;
+            align-items: center;
+        }
+
+        .header .nav-icons a {
+            color: var(--white-color);
+            text-decoration: none;
+            margin-left: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .header .nav-icons a i {
+            margin-right: 5px;
+        }
+
+        .profile-dropdown {
+            position: relative;
+        }
+
+        .profile-dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            background-color: var(--white-color);
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1;
+        }
+
+        .profile-dropdown-content a {
+            color: var(--text-color);
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+        }
+
+        .profile-dropdown-content a:hover {
+            background-color: #f1f1f1;
+        }
+
+        .profile-dropdown:hover .profile-dropdown-content {
+            display: block;
+        }
+
+        main {
+            padding: 20px;
+        }
+
+        .product-details-container {
+            display: flex;
+            background-color: var(--white-color);
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .product-image-section {
+            flex: 1;
+        }
+
+        .product-image-section .main-image {
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .product-info-section {
+            flex: 2;
+            padding-left: 20px;
+        }
+
+        .product-info-section h1 {
+            margin-top: 0;
+        }
+
+        .product-info-section .short-description {
+            color: #878787;
+        }
+
+        .product-info-section .price {
+            margin: 20px 0;
+        }
+
+        .product-info-section .price .old-price {
+             text-decoration: line-through;
+            color: #878787;
+            font-size: 1rem;
+        }
+
+        .product-info-section .price .new-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--text-color);
+        }
+
+        .product-info-section .actions .btn {
+            padding: 15px 30px;
+            font-size: 1rem;
+            margin-right: 10px;
+            cursor: pointer;
+            border: none;
+            border-radius: 2px;
+        }
+
+        .product-info-section .actions .btn-add-to-cart {
+            background-color: var(--button-color);
+        }
+
+        .product-info-section .actions .btn-buy-now {
+            background-color: #FB641B; /* Flipkart Orange */
+            color: var(--white-color);
+        }
+
+        .product-description, .product-reviews {
+            background-color: var(--white-color);
+            padding: 20px;
+            margin-top: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        @media (max-width: 768px) {
+            .product-details-container {
+                flex-direction: column;
+            }
+            .product-info-section {
+                padding-left: 0;
+                margin-top: 20px;
+            }
+        }
+
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">DigitalFlip</div>
+    <div class="search-bar">
+        <input type="text" placeholder="Search for products, brands and more">
+    </div>
+    <nav class="nav-icons">
+        <a href="wishlist.html"><i class="fas fa-heart"></i> Wishlist</a>
+        <a href="cart.html"><i class="fas fa-shopping-cart"></i> Cart</a>
+        <div class="profile-dropdown">
+            <a href="#"><i class="fas fa-user"></i> Profile</a>
+            <div class="profile-dropdown-content">
+                <a href="dashboard.html">My Profile</a>
+                <a href="orders.html">My Orders</a>
+                <a href="downloads.html">My Downloads</a>
+                <a href="wishlist.html">Wishlist</a>
+                <a href="#">Logout</a>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main>
+    <div class="product-details-container">
+        <div class="product-image-section">
+            <img src="https://picsum.photos/400/400?random=11" alt="Product Image" class="main-image">
+        </div>
+        <div class="product-info-section">
+            <h1>Premium Graphics Design Course</h1>
+            <p class="short-description">A comprehensive course for beginners to learn graphic design from scratch.</p>
+            <div class="rating">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+                <span>4.5 stars</span>
+            </div>
+            <div class="price">
+                <span class="old-price">$299</span>
+                <span class="new-price">$149</span>
+            </div>
+            <div class="actions">
+                <button class="btn btn-add-to-cart">Add to Cart</button>
+                <button class="btn btn-buy-now">Buy Now</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="product-description">
+        <h2>Description</h2>
+        <p>This is the full description of the product. It can be expanded and collapsed.</p>
+        <h3>What's Included:</h3>
+        <ul>
+            <li>10 hours of video content</li>
+            <li>Source files</li>
+            <li>Lifetime access</li>
+        </ul>
+    </div>
+
+    <div class="product-reviews">
+        <h2>Ratings & Reviews</h2>
+        <!-- Review items would go here -->
+    </div>
+</main>
+
+<script>
+// Placeholder for Firebase integration
+// e.g., to fetch product details from Firestore
+</script>
+
+</body>
+</html>

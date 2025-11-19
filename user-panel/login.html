@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Panel - Login/Register</title>
+    <style>
+        :root {
+            --primary-color: #2874F0;
+            --secondary-color: #F1F3F6;
+            --button-color: #FFD700;
+            --text-color: #212121;
+            --white-color: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Roboto', 'Poppins', sans-serif;
+            margin: 0;
+            background-color: var(--secondary-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .login-container {
+            background-color: var(--white-color);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            display: flex;
+            max-width: 700px;
+        }
+
+        .login-promo {
+            background-color: var(--primary-color);
+            color: var(--white-color);
+            padding: 40px;
+            flex: 1;
+        }
+
+        .login-form {
+            padding: 40px;
+            flex: 1;
+        }
+
+        .login-form .form-group {
+            margin-bottom: 20px;
+        }
+
+        .login-form .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #dbdbdb;
+        }
+
+        .login-form .btn-login {
+            width: 100%;
+            padding: 15px;
+            background-color: #FB641B;
+            color: var(--white-color);
+            border: none;
+            cursor: pointer;
+        }
+
+        .login-form .create-account {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .login-form .create-account a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="login-container">
+    <div class="login-promo">
+        <h2>Login</h2>
+        <p>Get access to your Orders, Wishlist and Recommendations</p>
+    </div>
+    <div class="login-form">
+        <div class="form-group">
+            <input type="email" placeholder="Enter Email" required>
+        </div>
+        <div class="form-group">
+            <input type="password" placeholder="Enter Password" required>
+        </div>
+        <button class="btn-login">Login</button>
+        <div class="create-account">
+            <a href="#">Create an account</a>
+        </div>
+    </div>
+</div>
+
+<script>
+// Placeholder for Firebase Authentication
+</script>
+
+</body>
+</html>

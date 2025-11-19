@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Panel - Checkout</title>
+    <style>
+        :root {
+            --primary-color: #2874F0;
+            --secondary-color: #F1F3F6;
+            --button-color: #FFD700;
+            --text-color: #212121;
+            --white-color: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Roboto', 'Poppins', sans-serif;
+            margin: 0;
+            background-color: var(--secondary-color);
+        }
+
+        .header {
+            background-color: var(--primary-color);
+            color: var(--white-color);
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .header .search-bar {
+            flex-grow: 1;
+            margin: 0 20px;
+        }
+
+        .header .search-bar input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 2px;
+            border: none;
+            outline: none;
+        }
+
+        .header .nav-icons {
+            display: flex;
+            align-items: center;
+        }
+
+        .header .nav-icons a {
+            color: var(--white-color);
+            text-decoration: none;
+            margin-left: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .header .nav-icons a i {
+            margin-right: 5px;
+        }
+
+        .profile-dropdown {
+            position: relative;
+        }
+
+        .profile-dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            background-color: var(--white-color);
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1;
+        }
+
+        .profile-dropdown-content a {
+            color: var(--text-color);
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+        }
+
+        .profile-dropdown-content a:hover {
+            background-color: #f1f1f1;
+        }
+
+        .profile-dropdown:hover .profile-dropdown-content {
+            display: block;
+        }
+
+        main {
+            padding: 20px;
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .checkout-form {
+            background-color: var(--white-color);
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .payment-method {
+            margin-bottom: 20px;
+        }
+
+        .payment-method label {
+            font-weight: bold;
+        }
+
+        .payment-details p {
+            font-style: italic;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 2px;
+        }
+
+        .btn-submit {
+            background-color: #FB641B;
+            color: var(--white-color);
+            padding: 15px;
+            width: 100%;
+            border: none;
+            border-radius: 2px;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">DigitalFlip</div>
+    <div class="search-bar">
+        <input type="text" placeholder="Search for products, brands and more">
+    </div>
+    <nav class="nav-icons">
+        <a href="wishlist.html"><i class="fas fa-heart"></i> Wishlist</a>
+        <a href="cart.html"><i class="fas fa-shopping-cart"></i> Cart</a>
+        <div class="profile-dropdown">
+            <a href="#"><i class="fas fa-user"></i> Profile</a>
+            <div class="profile-dropdown-content">
+                <a href="dashboard.html">My Profile</a>
+                <a href="orders.html">My Orders</a>
+                <a href="downloads.html">My Downloads</a>
+                <a href="wishlist.html">Wishlist</a>
+                <a href="#">Logout</a>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main>
+    <div class="checkout-form">
+        <h2>Checkout</h2>
+        <div class="payment-method">
+            <label>Select Payment Method:</label>
+            <div>
+                <input type="radio" id="bkash" name="payment" value="bkash" checked>
+                <label for="bkash">Bkash</label>
+            </div>
+            <div>
+                <input type="radio" id="nagad" name="payment" value="nagad">
+                <label for="nagad">Nagad</label>
+            </div>
+        </div>
+
+        <div class="payment-details">
+            <p>Please send the total amount to the following number: <strong>01234567890</strong></p>
+            <p>After sending the money, please fill out the form below.</p>
+        </div>
+
+        <form>
+            <div class="form-group">
+                <label for="txnId">Transaction ID (TxnID)</label>
+                <input type="text" id="txnId" required>
+            </div>
+            <div class="form-group">
+                <label for="senderNumber">Sender Number</label>
+                <input type="text" id="senderNumber" required>
+            </div>
+            <button type="submit" class="btn-submit">Submit</button>
+        </form>
+    </div>
+</main>
+
+<script>
+// Placeholder for Firebase integration
+// e.g., to create a pending order in Firestore
+</script>
+
+</body>
+</html>

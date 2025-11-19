@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Panel - Search</title>
+    <style>
+        :root {
+            --primary-color: #2874F0;
+            --secondary-color: #F1F3F6;
+            --button-color: #FFD700;
+            --text-color: #212121;
+            --white-color: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Roboto', 'Poppins', sans-serif;
+            margin: 0;
+            background-color: var(--secondary-color);
+        }
+
+        .header {
+            background-color: var(--primary-color);
+            color: var(--white-color);
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .header .search-bar {
+            flex-grow: 1;
+            margin: 0 20px;
+        }
+
+        .header .search-bar input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 2px;
+            border: none;
+            outline: none;
+        }
+
+        .header .nav-icons {
+            display: flex;
+            align-items: center;
+        }
+
+        .header .nav-icons a {
+            color: var(--white-color);
+            text-decoration: none;
+            margin-left: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .header .nav-icons a i {
+            margin-right: 5px;
+        }
+
+        .profile-dropdown {
+            position: relative;
+        }
+
+        .profile-dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            background-color: var(--white-color);
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1;
+        }
+
+        .profile-dropdown-content a {
+            color: var(--text-color);
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+        }
+
+        .profile-dropdown-content a:hover {
+            background-color: #f1f1f1;
+        }
+
+        .profile-dropdown:hover .profile-dropdown-content {
+            display: block;
+        }
+
+        main {
+            padding: 20px;
+        }
+
+        .banner-slider {
+            width: 100%;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .banner-slider img {
+            width: 100%;
+            display: block;
+        }
+
+        .categories-row {
+            background-color: var(--white-color);
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .categories-row h2 {
+            margin-top: 0;
+        }
+
+        .categories-container {
+            display: flex;
+            overflow-x: auto;
+            gap: 20px;
+        }
+
+        .category-item {
+            text-align: center;
+            flex: 0 0 auto;
+        }
+
+        .category-item img {
+            width: 64px;
+            height: 64px;
+        }
+
+        .product-grid {
+            background-color: var(--white-color);
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .product-grid h2 {
+            margin-top: 0;
+        }
+
+        .product-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+
+        .product-card .product-info {
+            padding: 15px;
+        }
+
+        .product-card .product-title {
+            font-weight: bold;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .product-card .product-price {
+            margin: 10px 0;
+        }
+
+        .product-card .product-price .old-price {
+            text-decoration: line-through;
+            color: #878787;
+        }
+
+        .product-card .product-price .new-price {
+            color: var(--text-color);
+            font-weight: bold;
+        }
+
+        .product-card .product-rating {
+            color: #FFD700;
+        }
+
+        .product-card .btn {
+            background-color: var(--button-color);
+            color: var(--text-color);
+            padding: 10px 20px;
+            border: none;
+            border-radius: 2px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+            }
+            .header .search-bar {
+                width: 100%;
+                margin: 10px 0;
+            }
+            .product-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">DigitalFlip</div>
+    <div class="search-bar">
+        <input type="text" placeholder="Search for products, brands and more">
+    </div>
+    <nav class="nav-icons">
+        <a href="wishlist.html"><i class="fas fa-heart"></i> Wishlist</a>
+        <a href="cart.html"><i class="fas fa-shopping-cart"></i> Cart</a>
+        <div class="profile-dropdown">
+            <a href="#"><i class="fas fa-user"></i> Profile</a>
+            <div class="profile-dropdown-content">
+                <a href="dashboard.html">My Profile</a>
+                <a href="orders.html">My Orders</a>
+                <a href="downloads.html">My Downloads</a>
+                <a href="wishlist.html">Wishlist</a>
+                <a href="#">Logout</a>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main>
+    <section class="banner-slider">
+        <img src="https://picsum.photos/1200/300?random=1" alt="Promotional Banner">
+    </section>
+
+    <section class="categories-row">
+        <h2>Categories</h2>
+        <div class="categories-container">
+            <div class="category-item">
+                <img src="https://picsum.photos/64/64?random=2" alt="Courses">
+                <p>Courses</p>
+            </div>
+            <div class="category-item">
+                <img src="https://picsum.photos/64/64?random=3" alt="Prompts">
+                <p>Prompts</p>
+            </div>
+            <div class="category-item">
+                <img src="https://picsum.photos/64/64?random=4" alt="Video Editing">
+                <p>Video Editing</p>
+            </div>
+            <div class="category-item">
+                <img src="https://picsum.photos/64/64?random=5" alt="Graphics">
+                <p>Graphics</p>
+            </div>
+            <div class="category-item">
+                <img src="https://picsum.photos/64/64?random=6" alt="Templates">
+                <p>Templates</p>
+            </div>
+             <div class="category-item">
+                <img src="https://picsum.photos/64/64?random=7" alt="PDF Materials">
+                <p>PDF Materials</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="product-grid">
+        <h2>Featured Products</h2>
+        <div class="product-container">
+            <!-- Product Card 1 -->
+            <div class="product-card">
+                <img src="https://picsum.photos/200/150?random=8" alt="Product">
+                <div class="product-info">
+                    <div class="product-title">Awesome Course</div>
+                    <div class="product-price">
+                        <span class="old-price">$199</span>
+                        <span class="new-price">$99</span>
+                    </div>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                    </div>
+                    <button class="btn">View Details</button>
+                </div>
+            </div>
+            <!-- Product Card 2 -->
+            <div class="product-card">
+                <img src="https://picsum.photos/200/150?random=9" alt="Product">
+                <div class="product-info">
+                    <div class="product-title">Amazing Prompts Pack</div>
+                     <div class="product-price">
+                        <span class="old-price">$49</span>
+                        <span class="new-price">$29</span>
+                    </div>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <button class="btn">View Details</button>
+                </div>
+            </div>
+            <!-- Add more product cards -->
+        </div>
+    </section>
+
+    <section class="product-grid">
+        <h2>Trending</h2>
+        <div class="product-container">
+            <!-- Trending Product Card -->
+            <div class="product-card">
+                <img src="https://picsum.photos/200/150?random=10" alt="Product">
+                <div class="product-info">
+                    <div class="product-title">Video Editing Pack</div>
+                    <div class="product-price">
+                         <span class="old-price">$129</span>
+                        <span class="new-price">$79</span>
+                    </div>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <button class="btn">View Details</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<script>
+// Placeholder for Firebase integration
+// e.g., to fetch products from Firestore
+</script>
+
+</body>
+</html>
